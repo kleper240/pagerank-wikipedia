@@ -1,0 +1,68 @@
+26/11/30 21:32:42 WARN Utils: Your hostname, MacBook-Air-3.local resolves to a loopback address: 127.0.0.1; using 10.188.17.252 instead (on interface en0)
+26/11/30 21:32:42 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/30 21:32:43 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[Stage 0:>                                                          (0 + 0) / 2][Stage 0:>                                                          (0 + 2) / 2][Stage 0:>                  (0 + 2) / 2][Stage 1:>                  (0 + 0) / 2][Stage 0:>                  (0 + 2) / 2][Stage 1:>                  (0 + 2) / 2][Stage 1:>                                                          (0 + 2) / 2][Stage 4:>                                                          (0 + 2) / 8][Stage 4:=======>                                                   (1 + 2) / 8][Stage 4:==============>                                            (2 + 2) / 8][Stage 4:======================>                                    (3 + 3) / 8][Stage 4:=============================>                             (4 + 3) / 8][Stage 4:============================================>              (6 + 2) / 8]                                                                                [Stage 7:==============>                                            (2 + 2) / 8][Stage 7:==============>                                            (2 + 3) / 8][Stage 7:=============================>                             (4 + 2) / 8][Stage 7:============================================>              (6 + 2) / 8]                                                                                [Stage 8:>                                                          (0 + 2) / 8][Stage 8:>                  (0 + 2) / 8][Stage 9:>                  (0 + 0) / 8][Stage 8:=======>           (3 + 3) / 8][Stage 9:>                  (0 + 0) / 8][Stage 8:===> (6 + 2) / 8][Stage 9:>    (0 + 0) / 8][Stage 10:>   (0 + 0) / 8][Stage 9:>                  (0 + 2) / 8][Stage 10:>                 (0 + 0) / 8][Stage 9:>                  (0 + 4) / 8][Stage 10:>                 (0 + 0) / 8][Stage 9:====>              (2 + 4) / 8][Stage 10:>                 (0 + 0) / 8][Stage 9:=========>         (4 + 3) / 8][Stage 10:>                 (0 + 0) / 8][Stage 9:==============>    (6 + 2) / 8][Stage 10:>                 (0 + 0) / 8][Stage 10:>                                                         (0 + 2) / 8][Stage 10:==============>                                           (2 + 2) / 8][Stage 10:=============================>                            (4 + 2) / 8]                                                                                
+=========== AQE ACTIVÉE ===========
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(9) Project [id#20L, v#22, dangling#25, ((v#22 * 0.15000000000000002) + (coalesce(nanvl(s#57, null), 0.0) * 0.85)) AS rank#80]
+   +- *(9) SortMergeJoin [id#20L], [id#50L], LeftOuter
+      :- *(7) Sort [id#20L ASC NULLS FIRST], false, 0
+      :  +- AQEShuffleRead coalesced
+      :     +- ShuffleQueryStage 0
+      :        +- Exchange hashpartitioning(id#20L, 8), ENSURE_REQUIREMENTS, [plan_id=255]
+      :           +- *(1) Project [id#20L, v#22, dangling#25]
+      :              +- *(1) Scan ExistingRDD[id#20L,v#22,dangling#25,rank#29]
+      +- *(8) Sort [id#50L ASC NULLS FIRST], false, 0
+         +- *(8) HashAggregate(keys=[id#50L], functions=[sum(c#51)])
+            +- AQEShuffleRead coalesced
+               +- ShuffleQueryStage 3
+                  +- Exchange hashpartitioning(id#50L, 8), ENSURE_REQUIREMENTS, [plan_id=450]
+                     +- *(6) HashAggregate(keys=[id#50L], functions=[partial_sum(c#51)])
+                        +- *(6) Project [dst#1L AS id#50L, (rank#66 / cast(deg#7L as double)) AS c#51]
+                           +- *(6) SortMergeJoin [src#0L], [id#63L], Inner
+                              :- *(4) Sort [src#0L ASC NULLS FIRST], false, 0
+                              :  +- AQEShuffleRead coalesced
+                              :     +- ShuffleQueryStage 1
+                              :        +- Exchange hashpartitioning(src#0L, 8), ENSURE_REQUIREMENTS, [plan_id=286]
+                              :           +- *(2) Filter isnotnull(dst#1L)
+                              :              +- *(2) Scan ExistingRDD[src#0L,dst#1L,deg#7L]
+                              +- *(5) Sort [id#63L ASC NULLS FIRST], false, 0
+                                 +- AQEShuffleRead coalesced
+                                    +- ShuffleQueryStage 2
+                                       +- Exchange hashpartitioning(id#63L, 8), ENSURE_REQUIREMENTS, [plan_id=293]
+                                          +- *(3) Project [id#63L, rank#66]
+                                             +- *(3) Filter isnotnull(id#63L)
+                                                +- *(3) Scan ExistingRDD[id#63L,v#64,dangling#65,rank#66]
++- == Initial Plan ==
+   Project [id#20L, v#22, dangling#25, ((v#22 * 0.15000000000000002) + (coalesce(nanvl(s#57, null), 0.0) * 0.85)) AS rank#80]
+   +- SortMergeJoin [id#20L], [id#50L], LeftOuter
+      :- Sort [id#20L ASC NULLS FIRST], false, 0
+      :  +- Exchange hashpartitioning(id#20L, 8), ENSURE_REQUIREMENTS, [plan_id=244]
+      :     +- Project [id#20L, v#22, dangling#25]
+      :        +- Scan ExistingRDD[id#20L,v#22,dangling#25,rank#29]
+      +- Sort [id#50L ASC NULLS FIRST], false, 0
+         +- HashAggregate(keys=[id#50L], functions=[sum(c#51)])
+            +- Exchange hashpartitioning(id#50L, 8), ENSURE_REQUIREMENTS, [plan_id=240]
+               +- HashAggregate(keys=[id#50L], functions=[partial_sum(c#51)])
+                  +- Project [dst#1L AS id#50L, (rank#66 / cast(deg#7L as double)) AS c#51]
+                     +- SortMergeJoin [src#0L], [id#63L], Inner
+                        :- Sort [src#0L ASC NULLS FIRST], false, 0
+                        :  +- Exchange hashpartitioning(src#0L, 8), ENSURE_REQUIREMENTS, [plan_id=232]
+                        :     +- Filter isnotnull(dst#1L)
+                        :        +- Scan ExistingRDD[src#0L,dst#1L,deg#7L]
+                        +- Sort [id#63L ASC NULLS FIRST], false, 0
+                           +- Exchange hashpartitioning(id#63L, 8), ENSURE_REQUIREMENTS, [plan_id=233]
+                              +- Project [id#63L, rank#66]
+                                 +- Filter isnotnull(id#63L)
+                                    +- Scan ExistingRDD[id#63L,v#64,dangling#65,rank#66]
+
+
+>>> Exchange dans le plan final : 4
+    l'AQE a modifié : AQEShuffleRead coalesced
+    l'AQE a modifié : AQEShuffleRead coalesced
+    l'AQE a modifié : AQEShuffleRead coalesced
+    l'AQE a modifié : AQEShuffleRead coalesced

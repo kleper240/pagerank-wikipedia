@@ -1,0 +1,123 @@
+mabulu_marius33@cloudshell:~ (pagerank-wiki-2611)$ gcloud dataproc jobs wait 69f634bd663a4111b0d26e9222f8ee50 --region=europe-west1 \
+  2>&1 | grep -E "####|>>>|itération|préparation|=====|^\||^pr |^ppr |Error|Exception"
+26/12/01 14:11:32 INFO GoogleCloudStorageImpl: Ignoring exception of type GoogleJsonResponseException; verified object already exists with desired state.
+################ PR ################
+préparation : 279.6 s  (N = 13,685,337 pages, P = 48)
+itération  1 | D = 0.0012 | somme = 1.000000 | 80.91 s
+===== PLAN PHYSIQUE DE L'ITÉRATION 2 =====
+>>> Exchange dans l'itération 2 : 1
+itération  2 | D = 0.0006 | somme = 1.000000 | 61.86 s
+itération  3 | D = 0.0007 | somme = 1.000000 | 65.59 s
+itération  4 | D = 0.0006 | somme = 1.000000 | 67.17 s
+itération  5 | D = 0.0006 | somme = 1.000000 | 63.81 s
+itération  6 | D = 0.0006 | somme = 1.000000 | 68.59 s
+itération  7 | D = 0.0007 | somme = 1.000000 | 64.28 s
+itération  8 | D = 0.0007 | somme = 1.000000 | 70.21 s
+itération  9 | D = 0.0007 | somme = 1.000000 | 69.55 s
+itération 10 | D = 0.0007 | somme = 1.000000 | 65.06 s
+itération 11 | D = 0.0007 | somme = 1.000000 | 69.07 s
+itération 12 | D = 0.0007 | somme = 1.000000 | 62.42 s
+itération 13 | D = 0.0007 | somme = 1.000000 | 68.48 s
+itération 14 | D = 0.0006 | somme = 1.000000 | 66.30 s
+itération 15 | D = 0.0006 | somme = 1.000000 | 69.61 s
+itération 16 | D = 0.0006 | somme = 1.000000 | 62.23 s
+itération 17 | D = 0.0006 | somme = 1.000000 | 66.56 s
+itération 18 | D = 0.0006 | somme = 1.000000 | 68.45 s
+itération 19 | D = 0.0006 | somme = 1.000000 | 71.85 s
+itération 20 | D = 0.0006 | somme = 1.000000 | 68.60 s
+pr : préparation 279.6 s | itération moyenne 67.53 s | total 1651.34 s
+################ PPR ################
+préparation : 239.8 s  (N = 13,685,337 pages, P = 48)
+itération  1 | D = 0.0000 | somme = 1.000000 | 73.77 s
+===== PLAN PHYSIQUE DE L'ITÉRATION 2 =====
+>>> Exchange dans l'itération 2 : 1
+itération  2 | D = 0.0000 | somme = 1.000000 | 65.73 s
+itération  3 | D = 0.0007 | somme = 1.000000 | 68.35 s
+itération  4 | D = 0.0006 | somme = 1.000000 | 63.02 s
+itération  5 | D = 0.0004 | somme = 1.000000 | 64.09 s
+itération  6 | D = 0.0004 | somme = 1.000000 | 64.33 s
+itération  7 | D = 0.0004 | somme = 1.000000 | 65.43 s
+itération  8 | D = 0.0005 | somme = 1.000000 | 65.80 s
+itération  9 | D = 0.0005 | somme = 1.000000 | 65.04 s
+itération 10 | D = 0.0005 | somme = 1.000000 | 63.70 s
+itération 11 | D = 0.0005 | somme = 1.000000 | 67.49 s
+itération 12 | D = 0.0005 | somme = 1.000000 | 64.25 s
+itération 13 | D = 0.0005 | somme = 1.000000 | 66.96 s
+itération 14 | D = 0.0005 | somme = 1.000000 | 68.27 s
+itération 15 | D = 0.0005 | somme = 1.000000 | 67.23 s
+itération 16 | D = 0.0005 | somme = 1.000000 | 66.99 s
+itération 17 | D = 0.0005 | somme = 1.000000 | 66.41 s
+itération 18 | D = 0.0005 | somme = 1.000000 | 70.78 s
+itération 19 | D = 0.0005 | somme = 1.000000 | 64.83 s
+itération 20 | D = 0.0005 | somme = 1.000000 | 65.45 s
+ppr : préparation 239.76 s | itération moyenne 66.4 s | total 1585.1 s
+===== TOP 20 PageRank =====
+|id      |title                                         |pr                   |
+|3434750 |United States                                 |0.0014148832949318357|
+|32927   |World War II                                  |6.55100887724581E-4  |
+|31717   |United Kingdom                                |6.187817176481849E-4 |
+|11867   |Germany                                       |5.575216863403277E-4 |
+|30680   |The New York Times                            |5.273064379573396E-4 |
+|10568   |Association football                          |5.261077848818749E-4 |
+|68253   |List of sovereign states                      |5.238665105954395E-4 |
+|273285  |Race and ethnicity in the United States Census|5.001766668508522E-4 |
+|14533   |India                                         |4.917292979757151E-4 |
+|5042916 |Canada                                        |4.686603297680939E-4 |
+|645042  |New York City                                 |4.433850701017692E-4 |
+|11039790|Animal                                        |4.122546259189383E-4 |
+|606848  |Catholic Church                               |4.0947454992913587E-4|
+|5405    |China                                         |4.0642734649648743E-4|
+|4689264 |Australia                                     |3.9709562738101333E-4|
+|14532   |Italy                                         |3.8755441013577226E-4|
+|17867   |London                                        |3.85009541351116E-4  |
+|15573   |Japan                                         |3.826858376477722E-4 |
+|25391   |Russia                                        |3.7982821005294793E-4|
+|9316    |England                                       |3.797292483501385E-4 |
+===== TOP 20 PPR depuis Nantes =====
+|id      |title                                      |ppr                  |
+|67453   |Nantes                                     |0.15219946991904146  |
+|38523   |Departments of France                      |0.0019091455070668157|
+|410219  |Communes of France                         |0.001690932310527812 |
+|22989   |Paris                                      |0.0012219076603371894|
+|32927   |World War II                               |0.001060605175523893 |
+|90579   |Loire-Atlantique                           |0.0010468218599944442|
+|31464821|Loire                                      |0.001039580784955956 |
+|3434750 |United States                              |0.0010377053333603778|
+|38748   |Brittany                                   |8.417610307571182E-4 |
+|198748  |Pays de la Loire                           |8.362211165606029E-4 |
+|11867   |Germany                                    |8.250646251481294E-4 |
+|31717   |United Kingdom                             |8.072891447702892E-4 |
+|196444  |Communes of the Loire-Atlantique department|7.648156880243484E-4 |
+|74493   |Prefectures in France                      |7.19475847972148E-4  |
+|14532   |Italy                                      |6.886994125479662E-4 |
+|40888948|Marseille                                  |6.807944607458198E-4 |
+|17730   |Latin                                      |6.647692450459724E-4 |
+|1570341 |Nantes Metropolis                          |6.443723045241578E-4 |
+|11188   |French Revolution                          |6.377830938060926E-4 |
+|26667   |Spain                                      |5.994161149415168E-4 |
+===== TOP 20 PPR/PR (avec PPR >= 1e-06) =====
+|id      |title                            |ppr                  |pr                   |ratio             |
+|67453   |Nantes                           |0.15219946991904146  |1.082000606002692E-5 |14066.486568923676|
+|34872912|Ile de Nantes                    |2.2114451919843863E-4|2.672246322933544E-8 |8275.603835640053 |
+|15757179|Château des Ducs de Bretagne     |2.2114451919843863E-4|2.672246322933544E-8 |8275.603835640053 |
+|2426951 |Brittany (region)                |2.2114451919843863E-4|2.672246322933544E-8 |8275.603835640053 |
+|18002187|West France                      |2.2115204577048258E-4|2.8167590436347692E-8|7851.294425422565 |
+|3126238 |Passage Pommeraye                |2.2346973650985024E-4|2.8574215207177788E-8|7820.678009512404 |
+|41532084|Coupes de France                 |2.2115124127756867E-4|2.853126513606965E-8 |7751.189448587962 |
+|27729729|Palais de la Bourse (Nantes)     |2.3579394153161294E-4|3.138544329276442E-8 |7512.8440701671625|
+|54412906|Cantons of Nantes                |2.216558915095126E-4 |2.956305026259484E-8 |7497.734149238537 |
+|24309540|Paul-Louis Rossi                 |2.2134265652532222E-4|3.024829043910022E-8 |7317.526158080172 |
+|42457253|Fouace                           |2.2120985609445915E-4|3.107592103366893E-8 |7118.36845816384  |
+|32688942|Île de Nantes                    |4.1090112470688016E-4|6.122853013860523E-8 |6710.942166612664 |
+|24437379|Tour Bretagne                    |2.2786528374965943E-4|3.5689082943366854E-8|6384.7335083181315|
+|47475651|Johanna Rolland                  |2.4022896017166084E-4|3.855850383890654E-8 |6230.245892717018 |
+|37841509|Order of the Ladies of the Cord  |2.225338612188671E-4 |3.662811940957445E-8 |6075.492403268119 |
+|11586986|Estuaire (biennale)              |2.234764217425259E-4 |3.6813893157729635E-8|6070.437070728653 |
+|3379422 |A Little Tour in France          |2.2129862412381088E-4|3.6970836778414816E-8|5985.761843859987 |
+|45138510|Timeline of Nantes               |2.2142825166122747E-4|3.8589301340546065E-8|5738.073610277343 |
+|40827317|École de design Nantes Atlantique|2.3194901151062317E-4|4.4172767240330375E-8|5250.9504385057035|
+|15810211|Piriac-sur-Mer                   |2.2653204793371076E-4|4.3215536139393796E-8|5241.9122420006715|
+===== RÉSUMÉ DES TEMPS =====
+pr   | N = 13,685,337 | P = 48 | Exchange/itération = 1 | préparation = 279.6 s | itération moyenne = 67.53 s | total = 1651.34 s
+ppr  | N = 13,685,337 | P = 48 | Exchange/itération = 1 | préparation = 239.76 s | itération moyenne = 66.4 s | total = 1585.1 s
+mabulu_marius33@cloudshell:~ (pagerank-wiki-2611)$ 

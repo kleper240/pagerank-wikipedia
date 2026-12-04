@@ -1,0 +1,28 @@
+26/11/30 21:32:19 WARN Utils: Your hostname, MacBook-Air-3.local resolves to a loopback address: 127.0.0.1; using 10.188.17.252 instead (on interface en0)
+26/11/30 21:32:19 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/30 21:32:20 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[Stage 0:>                                                          (0 + 0) / 2][Stage 0:>                                                          (0 + 2) / 2][Stage 0:>                  (0 + 2) / 2][Stage 1:>                  (0 + 0) / 2][Stage 0:>                  (0 + 2) / 2][Stage 1:>                  (0 + 2) / 2][Stage 1:>                                                          (0 + 2) / 2][Stage 2:>                                                          (0 + 2) / 8][Stage 2:=======>                                                   (1 + 2) / 8][Stage 2:==============>                                            (2 + 2) / 8][Stage 2:=============================>                             (4 + 2) / 8][Stage 2:=============================>                             (4 + 4) / 8][Stage 2:============================================>              (6 + 2) / 8]                                                                                [Stage 3:>                                                          (0 + 2) / 2][Stage 4:==============>                                            (2 + 2) / 8][Stage 4:=============================>                             (4 + 2) / 8][Stage 4:============================================>              (6 + 2) / 8]                                                                                [Stage 5:==============>                                            (2 + 2) / 8][Stage 5:=============================>                             (4 + 2) / 8][Stage 5:============================================>              (6 + 2) / 8][Stage 5:===================================================>       (7 + 1) / 8][Stage 6:>                                                          (0 + 4) / 8][Stage 6:======================>                                    (3 + 2) / 8][Stage 6:=============================>                             (4 + 2) / 8]                                                                                
+=========== AQE DÉSACTIVÉE ===========
+== Physical Plan ==
+*(6) Project [id#20L, v#22, dangling#25, ((v#22 * 0.15000000000000002) + (coalesce(nanvl(s#57, null), 0.0) * 0.85)) AS rank#80]
++- *(6) SortMergeJoin [id#20L], [id#50L], LeftOuter
+   :- *(1) Sort [id#20L ASC NULLS FIRST], false, 0
+   :  +- *(1) Project [id#20L, v#22, dangling#25]
+   :     +- *(1) Scan ExistingRDD[id#20L,v#22,dangling#25,rank#29]
+   +- *(5) Sort [id#50L ASC NULLS FIRST], false, 0
+      +- *(5) HashAggregate(keys=[id#50L], functions=[sum(c#51)])
+         +- Exchange hashpartitioning(id#50L, 8), ENSURE_REQUIREMENTS, [plan_id=188]
+            +- *(4) HashAggregate(keys=[id#50L], functions=[partial_sum(c#51)])
+               +- *(4) Project [dst#1L AS id#50L, (rank#66 / cast(deg#7L as double)) AS c#51]
+                  +- *(4) SortMergeJoin [src#0L], [id#63L], Inner
+                     :- *(2) Filter isnotnull(dst#1L)
+                     :  +- *(2) Scan ExistingRDD[src#0L,dst#1L,deg#7L]
+                     +- *(3) Sort [id#63L ASC NULLS FIRST], false, 0
+                        +- *(3) Project [id#63L, rank#66]
+                           +- *(3) Filter isnotnull(id#63L)
+                              +- *(3) Scan ExistingRDD[id#63L,v#64,dangling#65,rank#66]
+
+
+>>> Exchange dans le plan final : 1

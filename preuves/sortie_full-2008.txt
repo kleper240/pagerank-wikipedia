@@ -1,0 +1,233 @@
+Waiting for job output...
+26/12/02 14:58:08 INFO SparkEnv: Registering MapOutputTracker
+26/12/02 14:58:08 INFO SparkEnv: Registering BlockManagerMaster
+26/12/02 14:58:08 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/02 14:58:08 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/02 14:58:09 INFO MetricsConfig: Loaded properties from hadoop-metrics2.properties
+26/12/02 14:58:09 INFO MetricsSystemImpl: Scheduled Metric snapshot period at 10 second(s).
+26/12/02 14:58:09 INFO MetricsSystemImpl: google-hadoop-file-system metrics system started
+26/12/02 14:58:09 INFO DataprocSparkPlugin: Registered 188 driver metrics
+26/12/02 14:58:11 INFO DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at pr-2008-m.europe-west1-b.c.pagerank-wiki-2611.internal./10.132.0.36:8032
+26/12/02 14:58:11 INFO AHSProxy: Connecting to Application History server at pr-2008-m.europe-west1-b.c.pagerank-wiki-2611.internal./10.132.0.36:10200
+26/12/02 14:58:13 INFO Configuration: resource-types.xml not found
+26/12/02 14:58:13 INFO ResourceUtils: Unable to find 'resource-types.xml'.
+26/12/02 14:58:16 INFO YarnClientImpl: Submitted application application_1796223416541_0001
+26/12/02 14:58:17 INFO DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at pr-2008-m.europe-west1-b.c.pagerank-wiki-2611.internal./10.132.0.36:8030
+26/12/02 14:58:19 INFO GoogleCloudStorageImpl: Ignoring exception of type GoogleJsonResponseException; verified object already exists with desired state.
+26/12/02 14:58:19 INFO GoogleHadoopOutputStream: hflush(): No-op due to rate limit (RateLimiter[stableRate=0.2qps]): readers will *not* yet see flushed data for gs://dataproc-temp-europe-west1-911389401002-guoxgtyn/2eb4734e-f4d7-47d0-8ddc-ab226ad1b055/spark-job-history/application_1796223416541_0001.inprogress [CONTEXT ratelimit_period="1 MINUTES" ]
+
+################ PR ################
+préparation : 82.5 s  (N = 3,676,126 pages, P = 48)
+itération  1 | D = 0.0556 | somme = 1.000000 | 10.70 s
+
+===== PLAN PHYSIQUE DE L'ITÉRATION 2 =====
+*(6) Project [id#24, v#46, dangling#47, ((v#46 * 0.15000000000000002) + ((coalesce(nanvl(s#163, null), 0.0) + (v#46 * 0.02345958791465734)) * 0.85)) AS rank#186]
++- *(6) SortMergeJoin [id#24], [id#156], LeftOuter
+   :- *(1) Project [id#24, v#46, dangling#47]
+   :  +- *(1) Scan ExistingRDD[id#24,v#46,dangling#47,rank#112]
+   +- *(5) Sort [id#156 ASC NULLS FIRST], false, 0
+      +- *(5) HashAggregate(keys=[id#156], functions=[sum(c#157)], output=[id#156, s#163])
+         +- Exchange hashpartitioning(id#156, 48), ENSURE_REQUIREMENTS, [plan_id=600]
+            +- *(4) HashAggregate(keys=[id#156], functions=[partial_sum(c#157)], output=[id#156, sum#192])
+               +- *(4) Project [dst#1 AS id#156, (rank#172 / cast(deg#10L as double)) AS c#157]
+                  +- *(4) SortMergeJoin [src#0], [id#169], Inner
+                     :- *(2) Filter isnotnull(dst#1)
+                     :  +- *(2) Scan ExistingRDD[src#0,dst#1,deg#10L]
+                     +- *(3) Project [id#169, rank#172]
+                        +- *(3) Filter isnotnull(id#169)
+                           +- *(3) Scan ExistingRDD[id#169,v#170,dangling#171,rank#172]
+
+>>> Exchange dans l'itération 2 : 1
+
+itération  2 | D = 0.0235 | somme = 1.000000 | 7.45 s
+itération  3 | D = 0.0276 | somme = 1.000000 | 7.22 s
+itération  4 | D = 0.0272 | somme = 1.000000 | 6.53 s
+itération  5 | D = 0.0272 | somme = 1.000000 | 6.65 s
+itération  6 | D = 0.0271 | somme = 1.000000 | 6.42 s
+itération  7 | D = 0.0271 | somme = 1.000000 | 6.48 s
+itération  8 | D = 0.0270 | somme = 1.000000 | 7.02 s
+itération  9 | D = 0.0270 | somme = 1.000000 | 6.40 s
+itération 10 | D = 0.0270 | somme = 1.000000 | 6.24 s
+itération 11 | D = 0.0270 | somme = 1.000000 | 6.27 s
+itération 12 | D = 0.0270 | somme = 1.000000 | 6.14 s
+itération 13 | D = 0.0270 | somme = 1.000000 | 6.19 s
+itération 14 | D = 0.0270 | somme = 1.000000 | 6.08 s
+itération 15 | D = 0.0270 | somme = 1.000000 | 6.37 s
+itération 16 | D = 0.0270 | somme = 1.000000 | 5.98 s
+itération 17 | D = 0.0270 | somme = 1.000000 | 6.42 s
+itération 18 | D = 0.0270 | somme = 1.000000 | 6.35 s
+itération 19 | D = 0.0270 | somme = 1.000000 | 5.84 s
+itération 20 | D = 0.0270 | somme = 1.000000 | 6.31 s
+pr : préparation 82.5 s | itération moyenne 6.65 s | total 224.46 s
+
+################ PPR ################
+préparation : 27.8 s  (N = 3,676,126 pages, P = 48)
+itération  1 | D = 0.0000 | somme = 1.000000 | 5.46 s
+
+===== PLAN PHYSIQUE DE L'ITÉRATION 2 =====
+*(6) Project [id#1561, v#1583, dangling#1584, ((v#1583 * 0.15000000000000002) + ((coalesce(nanvl(s#1700, null), 0.0) + (v#1583 * 0.03148148148148148)) * 0.85)) AS rank#1723]
++- *(6) SortMergeJoin [id#1561], [id#1693], LeftOuter
+   :- *(1) Project [id#1561, v#1583, dangling#1584]
+   :  +- *(1) Scan ExistingRDD[id#1561,v#1583,dangling#1584,rank#1649]
+   +- *(5) Sort [id#1693 ASC NULLS FIRST], false, 0
+      +- *(5) HashAggregate(keys=[id#1693], functions=[sum(c#1694)], output=[id#1693, s#1700])
+         +- Exchange hashpartitioning(id#1693, 48), ENSURE_REQUIREMENTS, [plan_id=4165]
+            +- *(4) HashAggregate(keys=[id#1693], functions=[partial_sum(c#1694)], output=[id#1693, sum#1729])
+               +- *(4) Project [dst#1 AS id#1693, (rank#1709 / cast(deg#1547L as double)) AS c#1694]
+                  +- *(4) SortMergeJoin [src#0], [id#1706], Inner
+                     :- *(2) Filter isnotnull(dst#1)
+                     :  +- *(2) Scan ExistingRDD[src#0,dst#1,deg#1547L]
+                     +- *(3) Project [id#1706, rank#1709]
+                        +- *(3) Filter isnotnull(id#1706)
+                           +- *(3) Scan ExistingRDD[id#1706,v#1707,dangling#1708,rank#1709]
+
+>>> Exchange dans l'itération 2 : 1
+
+itération  2 | D = 0.0315 | somme = 1.000000 | 4.22 s
+itération  3 | D = 0.0195 | somme = 1.000000 | 4.25 s
+itération  4 | D = 0.0207 | somme = 1.000000 | 4.38 s
+itération  5 | D = 0.0201 | somme = 1.000000 | 4.39 s
+itération  6 | D = 0.0204 | somme = 1.000000 | 4.54 s
+itération  7 | D = 0.0204 | somme = 1.000000 | 4.70 s
+itération  8 | D = 0.0204 | somme = 1.000000 | 4.19 s
+itération  9 | D = 0.0204 | somme = 1.000000 | 4.12 s
+itération 10 | D = 0.0203 | somme = 1.000000 | 4.12 s
+itération 11 | D = 0.0203 | somme = 1.000000 | 4.34 s
+itération 12 | D = 0.0203 | somme = 1.000000 | 4.09 s
+itération 13 | D = 0.0203 | somme = 1.000000 | 4.28 s
+itération 14 | D = 0.0203 | somme = 1.000000 | 4.09 s
+itération 15 | D = 0.0203 | somme = 1.000000 | 4.12 s
+itération 16 | D = 0.0203 | somme = 1.000000 | 4.02 s
+itération 17 | D = 0.0203 | somme = 1.000000 | 4.40 s
+itération 18 | D = 0.0203 | somme = 1.000000 | 4.44 s
+itération 19 | D = 0.0203 | somme = 1.000000 | 4.04 s
+itération 20 | D = 0.0203 | somme = 1.000000 | 3.91 s
+ppr : préparation 27.77 s | itération moyenne 4.3 s | total 119.72 s
+
+===== TOP 20 PageRank =====
++-------+----------------------------------------------+---------------------+
+|id     |title                                         |pr                   |
++-------+----------------------------------------------+---------------------+
+|3434750|United States                                 |0.003498790279898546 |
+|31717  |United Kingdom                                |0.0014123377591508217|
+|36165  |2007                                          |0.0012939205184479875|
+|11867  |Germany                                       |0.001199094487833619 |
+|36164  |2006                                          |0.0011827885743122624|
+|9316   |England                                       |0.00115914476329903  |
+|273285 |Race and ethnicity in the United States Census|0.0011013419224049268|
+|5042916|Canada                                        |0.0010724808316054115|
+|35984  |2005                                          |9.907868057497235E-4 |
+|32927  |World War II                                  |9.046360327085398E-4 |
+|4689264|Australia                                     |8.280990474918836E-4 |
+|35524  |2004                                          |8.150962463987477E-4 |
+|15573  |Japan                                         |7.995673242995456E-4 |
+|8569916|English language                              |7.72167047811673E-4  |
+|14533  |India                                         |7.687211472460787E-4 |
+|14532  |Italy                                         |7.2203863795533E-4   |
+|36163  |2003                                          |6.590795656569587E-4 |
+|17867  |London                                        |6.439705923695628E-4 |
+|26667  |Spain                                         |6.12941027756482E-4  |
+|34551  |2001                                          |6.031943727287116E-4 |
++-------+----------------------------------------------+---------------------+
+only showing top 20 rows
+
+===== TOP 20 PPR depuis Nantes =====
++--------+----------------------------+---------------------+
+|id      |title                       |ppr                  |
++--------+----------------------------+---------------------+
+|67453   |Nantes                      |0.16956470278023048  |
+|38523   |Departments of France       |0.002680669809520003 |
+|410219  |Communes of France          |0.0022288417737399368|
+|3434750 |United States               |0.0021538630959270742|
+|11867   |Germany                     |0.0019387055947743552|
+|36165   |2007                        |0.0018460635518354365|
+|9316    |England                     |0.0018228277013508862|
+|90579   |Loire-Atlantique            |0.0018171177173951709|
+|22989   |Paris                       |0.001768585124151313 |
+|36164   |2006                        |0.0017093068220109075|
+|8971585 |Nantes Cathedral            |0.0017046387109183872|
+|12481780|Château des ducs de Bretagne|0.001678627876082789 |
+|1249101 |Claude Cahun                |0.001655589931562557 |
+|38748   |Brittany                    |0.0016322272365557405|
+|35984   |2005                        |0.0016102263865239604|
+|10597   |French language             |0.0015228797630340615|
+|17730   |Latin                       |0.0014866412836860065|
+|17867   |London                      |0.0014721291871417155|
+|35524   |2004                        |0.0014711250541018207|
+|198748  |Pays de la Loire            |0.001447663869552659 |
++--------+----------------------------+---------------------+
+only showing top 20 rows
+
+===== TOP 20 PPR/PR (Nantes exclue, PPR >= 1/N, PR >= 10/N) =====
++--------+-------------------+---------------------+---------------------+------------------+
+|id      |title              |ppr                  |pr                   |ratio             |
++--------+-------------------+---------------------+---------------------+------------------+
+|418091  |Hofstra University |9.270183913360671E-4 |2.769081470105246E-6 |334.77469021553685|
+|427412  |Saint-Nazaire      |0.0010324417111720406|3.1778571248864835E-6|324.88613257240775|
+|90579   |Loire-Atlantique   |0.0018171177173951709|6.629175049822597E-6 |274.1091770451587 |
+|642214  |Anne of Brittany   |9.52832411521064E-4  |3.493978055013628E-6 |272.70703951726665|
+|146091  |Neptune (mythology)|7.659746983888355E-4 |3.1509474042256197E-6|243.09345733972424|
+|693712  |Gallo language     |0.0010078969517597401|4.327534684432348E-6 |232.9032636954932 |
+|40000   |1207               |9.636951151864316E-4 |4.9836412553782115E-6|193.37168664506854|
+|50467   |Edict of Nantes    |9.815385328593989E-4 |5.351932825035804E-6 |183.39888876554284|
+|198748  |Pays de la Loire   |0.001447663869552659 |8.23798421003324E-6  |175.73035255269295|
+|82357   |Angers             |9.920997957193968E-4 |5.910066485639652E-6 |167.86609729856886|
+|315295  |Service sector     |9.029615644951647E-4 |5.4308819917682025E-6|166.26425797206022|
+|540784  |Art film           |7.633244537890577E-4 |4.741699843469115E-6 |160.98118375004424|
+|722222  |Board of selectmen |8.943970726678517E-4 |5.812696777083508E-6 |153.86955607146103|
+|46132   |Rennes             |9.966931193990504E-4 |6.481043762157965E-6 |153.78589560197412|
+|15860690|Brython            |9.005791687358597E-4 |6.062384184056674E-6 |148.55197912139457|
+|140379  |Saarbrücken        |9.065181380654294E-4 |6.650612437542994E-6 |136.30596378584553|
+|250171  |Qingdao            |9.089789987969038E-4 |6.693114737184023E-6 |135.80807060530628|
+|71301   |Champs-Élysées     |9.048526771753177E-4 |6.7190426214906115E-6|134.66988202771324|
+|105048  |La Rochelle        |9.643831866169266E-4 |7.26355158642818E-6  |132.77019859249845|
+|35946   |1 E+9 m²           |9.177863151190429E-4 |7.00555003814007E-6  |131.00845902496894|
++--------+-------------------+---------------------+---------------------+------------------+
+only showing top 20 rows
+
+
+===== RÉSUMÉ DES TEMPS =====
+pr   | N = 3,676,126 | P = 48 | Exchange/itération = 1 | préparation = 82.5 s | itération moyenne = 6.65 s | total = 224.46 s
+ppr  | N = 3,676,126 | P = 48 | Exchange/itération = 1 | préparation = 27.77 s | itération moyenne = 4.3 s | total = 119.72 s
+Job [7f587cf90c814c4cad1983c714b8cc44] finished successfully.
+done: true
+driverControlFilesUri: gs://dataproc-staging-europe-west1-911389401002-r8zfio7c/google-cloud-dataproc-metainfo/2eb4734e-f4d7-47d0-8ddc-ab226ad1b055/jobs/7f587cf90c814c4cad1983c714b8cc44/
+driverOutputResourceUri: gs://dataproc-staging-europe-west1-911389401002-r8zfio7c/google-cloud-dataproc-metainfo/2eb4734e-f4d7-47d0-8ddc-ab226ad1b055/jobs/7f587cf90c814c4cad1983c714b8cc44/driveroutput
+jobUuid: bf970254-6dc8-3c0a-acd5-6fefdcc62a1b
+placement:
+  clusterName: pr-2008
+  clusterUuid: 2eb4734e-f4d7-47d0-8ddc-ab226ad1b055
+pysparkJob:
+  args:
+  - --edges
+  - gs://pagerank-wiki-2611-data/parquet/2008/edges
+  - --titles
+  - gs://pagerank-wiki-2611-data/parquet/2008/titles
+  - --out
+  - gs://pagerank-wiki-2611-data/results/full-2008
+  - --P
+  - '48'
+  mainPythonFileUri: gs://pagerank-wiki-2611-data/code/run_pagerank.py
+  pythonFileUris:
+  - gs://pagerank-wiki-2611-data/code/pagerank_v3.py
+reference:
+  jobId: 7f587cf90c814c4cad1983c714b8cc44
+  projectId: pagerank-wiki-2611
+status:
+  state: DONE
+  stateStartTime: '2026-12-02T15:04:42.138409Z'
+statusHistory:
+- state: PENDING
+  stateStartTime: '2026-12-02T14:57:54.731021Z'
+- state: SETUP_DONE
+  stateStartTime: '2026-12-02T14:57:54.812233Z'
+- details: Agent reported job success
+  state: RUNNING
+  stateStartTime: '2026-12-02T14:57:55.137021Z'
+yarnApplications:
+- memoryMbSeconds: '28092613'
+  name: pagerank full-2008
+  progress: 1.0
+  state: FINISHED
+  trackingUrl: http://pr-2008-m.europe-west1-b.c.pagerank-wiki-2611.internal.:8088/proxy/application_1796223416541_0001/
+  vcoreSeconds: '8290'
