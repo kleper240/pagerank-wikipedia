@@ -1,6 +1,6 @@
 # PageRank et PageRank personnalisé sur Wikipedia (PySpark DataFrame, Dataproc)
 
-**Auteur : Marius Mabulu**
+**Auteur : Marius Mabulu et Amos Gandonou**
 Cours *Large Scale Data Management*, 2026-2027.
 
 PageRank (PR) et PageRank personnalisé depuis **Nantes** (PPR) sur le graphe des liens
@@ -8,7 +8,7 @@ de Wikipedia anglais au 1er mars 2018 (WikiLinkGraphs) : **13 685 337 pages,
 163 380 007 liens**. Le code utilise uniquement les DataFrame PySpark (pas de RDD,
 pas de GraphFrames). Il tourne sur Google Cloud Dataproc avec 2, 4 et 6 workers.
 
-**En bref**
+**En résumé**
 - Centre de Wikipedia : **United States** (PR = 1,41·10⁻³, deux fois plus que le 2ᵉ).
 - Wikipedia vue de Nantes, une fois le poids global retiré (PPR/PR) : les ducs de
   Bretagne, la guerre de Succession de Bretagne, Jean-Marc Ayrault, l'aéroport
